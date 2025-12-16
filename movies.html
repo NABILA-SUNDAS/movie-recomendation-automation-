@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieFlix – Movies</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-movies">
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="logo">Movie<span>Flix</span></div>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="active">Movies</a>
+        <a href="series.html">Series</a>
+        <a href="my-list.html">My List</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="section-header center">
+        <h1>All Movies</h1>
+        <p class="section-subtitle">
+          Browse a big collection of movies. Use search to quickly find any title.
+        </p>
+      </div>
+
+      <form class="search-bar center-search" id="moviesSearchForm">
+        <input
+          type="text"
+          id="moviesSearchInput"
+          placeholder="Search movies..."
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="moviesGrid" class="card-grid large-grid"></div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <p>MovieFlix · Designed by <strong>Nabila Sundas</strong> · 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

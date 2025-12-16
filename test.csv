@@ -1,0 +1,712 @@
+Test Case ID,Test Scenario,Test Case Description,Preconditions,Test Steps,Test Data,Expected Result,Actual Result,Status (Pass/Fail),Severity,Tester,Date Executed
+MF-HOME-001,Home page load check,Verify ke Home page (index.html) sahi load hota hai bina error ke.,"Browser install ho, project locally ya server par host ho.","1. Browser open karo.
+2. URL bar mein index.html ka address likho.
+3. Page fully load hone ka wait karo.
+4. Dekho header, hero section, gallery aur footer visible hain ya nahi.",URL: index.html ya http://localhost/index.html,"Home page bina crash ke open hona chahiye, MovieFlix logo, nav menu, hero text, search bar, Surprise Me button aur footer sab sahi dikhna chahiye.",,,High,,
+MF-HOME-002,Home navigation menu active state,Verify ke Home page par nav menu mein Home link active dikhta hai.,Home page successfully load ho chuka ho.,"1. Home page open karo.
+2. Top header mein navigation bar observe karo.
+3. Home, Movies, Series, My List links ka style check karo.",N/A,"Home link par active style / underline honi chahiye, baaki Movies, Series, My List normal state mein hone chahiye.",,,Medium,,
+MF-HOME-003,Hero search placeholder text,Verify ke hero search input ka placeholder text correct hai.,Home page open ho.,"1. Hero section tak scroll karo agar zaroorat ho.
+2. Search input field par focus laao.
+3. Placeholder text read karo.",N/A,"Placeholder text exactly 'Search a movie... e.g., Extraction, Red Notice' hona chahiye.",,,Low,,
+MF-HOME-004,Hero search empty submit,Verify ke agar user empty search kare to info message aaye.,Home page open ho; JavaScript enabled ho.,"1. Search input ko empty chhor do.
+2. Search button par click karo.
+3. Hero ke niche searchResultInfo div ka text dekho.",Search input: '' (khali),"searchResultInfo mein message 'Type a movie name to get smart suggestions.' dikhna chahiye, koi error pop-up nahi aana chahiye.",,,High,,
+MF-HOME-005,Hero search valid movie title,Verify ke valid movie name par sahi result message aaye.,Home page load ho; MOVIES array app.js mein configured ho.,"1. Search input mein 'Extraction' likho.
+2. Search button par click karo.
+3. searchResultInfo ka text read karo.",Search: Extraction,Message mein 'We found: Extraction.' ke sath yeh hint honi chahiye ke Movies ya Series page se list mein add kar sakte ho.,,,High,,
+MF-HOME-006,Hero search case-insensitive,Verify ke search lowercase / uppercase dono handle kare.,Home page load ho chuka ho.,"1. Search input mein 'extraction' lowercase likho.
+2. Search button par click karo.
+3. searchResultInfo text verify karo.",Search: extraction,"Result message same ho jaisa proper case mein tha, yani Extraction ko match kare, case change se farq na pade.",,,High,,
+MF-HOME-007,Hero search no match message,Verify ke random text par 'no exact match' message aaye.,Home page open ho.,"1. Search input mein 'Random Movie ABC' type karo.
+2. Search button par click karo.
+3. searchResultInfo mein jo text aaye usay check karo.",Search: Random Movie ABC,Message mein 'No exact match for “Random Movie ABC”. Try a different title or check the Movies page.' aana chahiye.,,,Medium,,
+MF-HOME-008,Surprise Me random suggestion,Verify ke Surprise Me button random movie suggest karta hai.,Home page load ho; MOVIES array defined ho.,"1. Surprise Me ? button par click karo.
+2. searchResultInfo ka text read karo.
+3. Check karo ke title MOVIES array mein exist karta hai.",N/A,"searchResultInfo mein 'Tonight we recommend: <title> (<year>) – <tag>.' format ka sentence aana chahiye, jahan title MOVIES list mein ho.",,,High,,
+MF-HOME-009,Recommended row movies count,Verify ke Recommended For You section mein 6 cards aa rahe hain.,Home page open ho; MOVIES array mein kam az kam 6 items hon.,"1. Recommended For You section tak scroll karo.
+2. Card-grid mein kitne cards show ho rahe hain count karo.
+3. Titles ko app.js ke first 6 items se compare karo.","Expected titles: Extraction, Red Notice, Bird Box, The Gray Man, 6 Underground, Enola Holmes",Exactly 6 cards dikhne chahiye aur unke titles MOVIES ke first six entries se match karne chahiye.,,,High,,
+MF-HOME-010,Poster gallery images visible,Verify ke hero gallery mein 6 poster images sahi dikh rahe hain.,Home page open ho; images a1.png–a6.png project folder mein hon.,"1. Hero gallery section dekho.
+2. poster-grid ke andar saare img elements inspect karo.
+3. Broken image icon ya missing file ka issue check karo.",Image files: a1.png ... a6.png,"Saare 6 posters properly load hone chahiye, koi broken icon nahi hona chahiye.",,,Medium,,
+MF-HOME-011,Home extended UI / functional test #11,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #11 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-012,Home extended UI / functional test #12,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #12 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-013,Home extended UI / functional test #13,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #13 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-014,Home extended UI / functional test #14,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #14 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-015,Home extended UI / functional test #15,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #15 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-016,Home extended UI / functional test #16,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #16 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-017,Home extended UI / functional test #17,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #17 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-018,Home extended UI / functional test #18,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #18 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-019,Home extended UI / functional test #19,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #19 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-020,Home extended UI / functional test #20,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #20 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-021,Home extended UI / functional test #21,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #21 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-022,Home extended UI / functional test #22,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #22 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-023,Home extended UI / functional test #23,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #23 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-024,Home extended UI / functional test #24,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #24 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-025,Home extended UI / functional test #25,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #25 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-026,Home extended UI / functional test #26,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #26 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-027,Home extended UI / functional test #27,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #27 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-028,Home extended UI / functional test #28,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #28 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-029,Home extended UI / functional test #29,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #29 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-030,Home extended UI / functional test #30,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #30 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-031,Home extended UI / functional test #31,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #31 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-032,Home extended UI / functional test #32,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #32 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-033,Home extended UI / functional test #33,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #33 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-034,Home extended UI / functional test #34,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #34 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-035,Home extended UI / functional test #35,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #35 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-036,Home extended UI / functional test #36,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #36 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-037,Home extended UI / functional test #37,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #37 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-038,Home extended UI / functional test #38,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #38 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-039,Home extended UI / functional test #39,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #39 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-040,Home extended UI / functional test #40,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #40 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-041,Home extended UI / functional test #41,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #41 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-042,Home extended UI / functional test #42,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #42 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-043,Home extended UI / functional test #43,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #43 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-044,Home extended UI / functional test #44,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #44 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-045,Home extended UI / functional test #45,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #45 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-046,Home extended UI / functional test #46,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #46 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-047,Home extended UI / functional test #47,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #47 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-048,Home extended UI / functional test #48,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #48 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-049,Home extended UI / functional test #49,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #49 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-HOME-050,Home extended UI / functional test #50,"Verify extra UI, responsiveness aur small edge cases on Home page (header sticky behavior, hero layout, gradients, button hover, mobile view).",Home page deploy ho; tester ke paas desktop aur mobile view tools hon.,"1. Home page open karo.
+2. Alag alag viewport sizes (desktop, tablet, mobile) use karo.
+3. Scroll, hover aur click actions perform karo scenario #50 ke hisaab se.
+4. Console errors check karo.",Different viewport widths and user interactions.,"Har viewport par layout clean rehna chahiye, koi text cut off ya overlap nahi hona chahiye, buttons properly clickable hon, aur console mein JavaScript errors na hon.",,,Medium,,
+MF-MOV-001,Movies page load check,Verify ke Movies page (movies.html) sahi load hota hai.,Browser open ho; application host ho.,"1. URL se movies.html open karo.
+2. Page load hone ke baad header, 'All Movies' heading, search bar aur grid check karo.",URL: movies.html,"Movies page bina error ke open hona chahiye, title 'All Movies' visible ho aur grid mein movies ki cards nazar aayen.",,,High,,
+MF-MOV-002,Movies nav active state,Verify ke Movies page par nav menu mein Movies link active ho.,Movies page open ho.,"1. Header nav bar observe karo.
+2. Active underline / style check karo.",N/A,"Movies link par active style ho, baaki Home, Series, My List normal appearance mein hon.",,,Medium,,
+MF-MOV-003,Movies grid only movie type,Verify ke grid mein sirf type = 'movie' wale items aa rahe hain.,Movies page load ho; app.js MOVIES array updated ho.,"1. Saare cards ke titles note karo.
+2. app.js mein unki entries check karo.
+3. Ensure karo ke har card ka type movie hai.",MOVIES array,"Koi bhi series-type item Movies grid mein nahi aana chahiye, sirf movie-type objects dikhne chahiye.",,,High,,
+MF-MOV-004,Movies search exact title,Verify ke 'Enola Holmes' search karne par ek hi result aaye.,Movies page load ho.,"1. moviesSearchInput mein 'Enola Holmes' likho.
+2. Search button press karo.
+3. Grid mein cards count karo.",Search: Enola Holmes,Grid mein sirf ek card ho jiska title 'Enola Holmes' ho.,,,High,,
+MF-MOV-005,Movies search partial text,Verify ke partial text 'dead' likhne par 'Army of the Dead' filter ho.,Movies page open ho.,"1. Search input mein 'dead' type karo.
+2. Search submit karo.
+3. Resulting cards observe karo.",Search: dead,Army of the Dead card visible ho aur random movies hide ho jayein.,,,Medium,,
+MF-MOV-006,Movies search case-insensitive,Verify ke uppercase search bhi work kare (EXTRACTION).,Movies page load ho.,"1. Search input mein 'EXTRACTION' likho.
+2. Search karo.
+3. Grid check karo.",Search: EXTRACTION,"Extraction movie ka card dikhna chahiye, case upper hone par bhi search chalna chahiye.",,,High,,
+MF-MOV-007,Movies search no result,Verify ke unknown movie name par 'No titles found.' message aaye.,Movies page open ho.,"1. moviesSearchInput mein 'Unknown Movie XYZ' likho.
+2. Search karo.
+3. Grid ka HTML observe karo.",Search: Unknown Movie XYZ,Grid mein cards ki jagah ek text 'No titles found.' show hona chahiye.,,,Medium,,
+MF-MOV-008,Movies live search on input,Verify ke typing ke sath sath grid update hota hai (input event).,Movies page load ho; JS enabled ho.,"1. moviesSearchInput mein dheere dheere 'Bird' type karo.
+2. Har character ke baad grid ka result observe karo.","Typing sequence: B, Bi, Bir, Bird",Jab pura 'Bird' type ho jaye to grid mein sirf 'Bird Box' ka card dikhna chahiye.,,,Medium,,
+MF-MOV-009,Add movie to My List,Verify ke 'ADD TO MY LIST' button click se movie localStorage mein save hoti hai.,Movies page open ho; localStorage STORAGE_KEY clear ho.,"1. Extraction card par 'ADD TO MY LIST' button click karo.
+2. Button text observe karo.
+3. Browser dev tools se localStorage key 'movieflix_my_list_v1' check karo.",Movie id: extraction,Button text 'IN MY LIST ?' ban jana chahiye aur localStorage array mein 'extraction' id add honi chahiye.,,,Critical,,
+MF-MOV-010,Remove movie from My List,Verify ke dobara click karne se movie My List se remove hoti hai.,Movies page open ho; localStorage mein 'extraction' pehle se ho.,"1. Extraction card par 'IN MY LIST ?' button par click karo.
+2. Button text dobara check karo.
+3. localStorage array verify karo.",Movie id: extraction,Button wapas 'ADD TO MY LIST' dikhe aur 'extraction' id localStorage array se remove ho jaye.,,,Critical,,
+MF-MOV-011,Movies extended listing/search test #11,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #11 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-012,Movies extended listing/search test #12,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #12 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-013,Movies extended listing/search test #13,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #13 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-014,Movies extended listing/search test #14,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #14 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-015,Movies extended listing/search test #15,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #15 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-016,Movies extended listing/search test #16,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #16 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-017,Movies extended listing/search test #17,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #17 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-018,Movies extended listing/search test #18,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #18 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-019,Movies extended listing/search test #19,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #19 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-020,Movies extended listing/search test #20,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #20 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-021,Movies extended listing/search test #21,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #21 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-022,Movies extended listing/search test #22,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #22 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-023,Movies extended listing/search test #23,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #23 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-024,Movies extended listing/search test #24,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #24 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-025,Movies extended listing/search test #25,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #25 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-026,Movies extended listing/search test #26,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #26 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-027,Movies extended listing/search test #27,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #27 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-028,Movies extended listing/search test #28,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #28 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-029,Movies extended listing/search test #29,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #29 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-030,Movies extended listing/search test #30,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #30 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-031,Movies extended listing/search test #31,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #31 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-032,Movies extended listing/search test #32,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #32 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-033,Movies extended listing/search test #33,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #33 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-034,Movies extended listing/search test #34,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #34 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-035,Movies extended listing/search test #35,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #35 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-036,Movies extended listing/search test #36,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #36 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-037,Movies extended listing/search test #37,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #37 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-038,Movies extended listing/search test #38,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #38 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-039,Movies extended listing/search test #39,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #39 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-040,Movies extended listing/search test #40,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #40 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-041,Movies extended listing/search test #41,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #41 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-042,Movies extended listing/search test #42,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #42 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-043,Movies extended listing/search test #43,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #43 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-044,Movies extended listing/search test #44,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #44 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-045,Movies extended listing/search test #45,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #45 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-046,Movies extended listing/search test #46,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #46 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-047,Movies extended listing/search test #47,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #47 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-048,Movies extended listing/search test #48,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #48 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-049,Movies extended listing/search test #49,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #49 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-MOV-050,Movies extended listing/search test #50,"Verify extra behaviors jaise long search strings, special characters, scroll behavior aur multiple Add to My List actions on Movies page.",Movies page deploy ho; MOVIES array mein sample data ho.,"1. Movies page open karo.
+2. Alag alag search text use karo (short, long, special).
+3. Multiple movies par Add to My List / remove actions perform karo scenario #50 ke liye.
+4. Scroll karke layout observe karo.",Different movie names and random strings.,"Page kisi bhi unusual input par break nahi hona chahiye, grid logically update ho, Add to My List state accurate rahe aur koi JS error na aaye.",,,Medium,,
+MF-SER-001,Series page load check,Verify ke Series page (series.html) sahi load hota hai.,Browser open ho; project host ho.,"1. URL se series.html open karo.
+2. Header, 'Popular Series' heading, search bar aur grid check karo.",URL: series.html,Series page correctly load hona chahiye aur popular series list nazar aani chahiye.,,,High,,
+MF-SER-002,Series nav active state,Verify ke Series link nav menu mein active hai.,Series page open ho.,"1. Header nav bar observe karo.
+2. Active underline / color check karo.",N/A,"Series link active style mein ho, baaki links normal hon.",,,Medium,,
+MF-SER-003,Series grid only series type,Verify ke grid mein sirf type = 'series' wale items dikhte hain.,Series page load ho; MOVIES constant define ho.,"1. Saare cards titles check karo.
+2. app.js mein confirm karo ke unka type 'series' hai.",MOVIES array se series entries,Koi bhi movie-type item Series grid mein nahi hona chahiye.,,,High,,
+MF-SER-004,Series search exact title,Verify ke 'Money Heist' search karne par sirf Money Heist card aaye.,Series page open ho.,"1. seriesSearchInput mein 'Money Heist' likho.
+2. Search button press karo.
+3. Grid check karo.",Search: Money Heist,Grid mein sirf ek card ho jiska title 'Money Heist' ho.,,,High,,
+MF-SER-005,Series search partial text,Verify ke 'Game' search karne par 'Squid Game' filter ho.,Series page open ho.,"1. seriesSearchInput mein 'Game' likho.
+2. Search karo.
+3. Cards observe karo.",Search: Game,Squid Game card visible ho aur doosri series hide ho jayein.,,,Medium,,
+MF-SER-006,Series search case-insensitive,Verify ke uppercase search 'STRANGER THINGS' bhi work kare.,Series page load ho.,"1. seriesSearchInput mein 'STRANGER THINGS' likho.
+2. Search karo.
+3. Grid verify karo.",Search: STRANGER THINGS,Stranger Things card dikhna chahiye despite uppercase query.,,,High,,
+MF-SER-007,Series search no result,Verify ke unknown series name par 'No titles found.' message aaye.,Series page open ho.,"1. seriesSearchInput mein 'Unknown Series XYZ' likho.
+2. Search karo.
+3. Grid ka message dekho.",Search: Unknown Series XYZ,'No titles found.' ka text grid area mein show hona chahiye.,,,Medium,,
+MF-SER-008,Series live search on input,Verify ke typing ke sath sath grid live update ho.,Series page load ho.,"1. seriesSearchInput mein dheere dheere 'Witch' type karo.
+2. Har step par cards observe karo.","Typing: W, Wi, Wit, Witch",Jab 'Witch' complete ho jaye to sirf 'The Witcher' ka card grid mein hona chahiye.,,,Medium,,
+MF-SER-009,Add series to My List,Verify ke series card par Add to My List click se id localStorage mein save hoti hai.,Series page load ho; STORAGE_KEY clear ho.,"1. Money Heist card par 'ADD TO MY LIST' click karo.
+2. Button text aur localStorage verify karo.",Series id: money-heist,Button text 'IN MY LIST ?' ho jaye aur localStorage array mein 'money-heist' add ho.,,,Critical,,
+MF-SER-010,Series type label disabled button,Verify ke secondary button 'Series' label ke sath disabled hai.,Series page open ho.,"1. Kisi bhi series card par secondary button check karo.
+2. Button ka label aur disabled attribute verify karo.",N/A,"Secondary button par text 'Series' ho aur woh disabled ho, click par koi action na ho.",,,Low,,
+MF-SER-011,Series extended listing/search test #11,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #11 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-012,Series extended listing/search test #12,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #12 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-013,Series extended listing/search test #13,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #13 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-014,Series extended listing/search test #14,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #14 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-015,Series extended listing/search test #15,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #15 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-016,Series extended listing/search test #16,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #16 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-017,Series extended listing/search test #17,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #17 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-018,Series extended listing/search test #18,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #18 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-019,Series extended listing/search test #19,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #19 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-020,Series extended listing/search test #20,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #20 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-021,Series extended listing/search test #21,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #21 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-022,Series extended listing/search test #22,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #22 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-023,Series extended listing/search test #23,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #23 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-024,Series extended listing/search test #24,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #24 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-025,Series extended listing/search test #25,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #25 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-026,Series extended listing/search test #26,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #26 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-027,Series extended listing/search test #27,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #27 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-028,Series extended listing/search test #28,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #28 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-029,Series extended listing/search test #29,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #29 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-030,Series extended listing/search test #30,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #30 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-031,Series extended listing/search test #31,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #31 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-032,Series extended listing/search test #32,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #32 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-033,Series extended listing/search test #33,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #33 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-034,Series extended listing/search test #34,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #34 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-035,Series extended listing/search test #35,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #35 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-036,Series extended listing/search test #36,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #36 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-037,Series extended listing/search test #37,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #37 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-038,Series extended listing/search test #38,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #38 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-039,Series extended listing/search test #39,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #39 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-040,Series extended listing/search test #40,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #40 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-041,Series extended listing/search test #41,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #41 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-042,Series extended listing/search test #42,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #42 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-043,Series extended listing/search test #43,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #43 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-044,Series extended listing/search test #44,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #44 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-045,Series extended listing/search test #45,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #45 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-046,Series extended listing/search test #46,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #46 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-047,Series extended listing/search test #47,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #47 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-048,Series extended listing/search test #48,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #48 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-049,Series extended listing/search test #49,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #49 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-SER-050,Series extended listing/search test #50,"Verify additional cases for Series page jaise long search keywords, scroll behavior, multiple Add to My List actions aur responsiveness.",Series page proper host ho; MOVIES mein sample series hon.,"1. Series page open karo.
+2. Alag alag search patterns use karo.
+3. Multiple series ko My List mein add/remove karo scenario #50 ke liye.
+4. Layout aur console errors observe karo.",Different series names and random search strings.,"Har scenario mein grid logically update hona chahiye, My List status sahi rahe aur UI break na ho.",,,Medium,,
+MF-ML-001,My List page empty state,Verify ke jab My List mein koi item nahi ho to empty state sahi show hoti hai.,localStorage STORAGE_KEY remove ya clear ho.,"1. Browser dev tools se localStorage se 'movieflix_my_list_v1' key delete karo.
+2. my-list.html open karo.
+3. myListGrid ka content check karo.",localStorage: [] ya null,"Grid area mein 'No titles found.' ya empty state message dikhna chahiye, koi card nazar na aaye.",,,High,,
+MF-ML-002,My List nav active state,Verify ke My List page par nav menu mein My List link active ho.,My List page open ho.,"1. Header nav bar dekho.
+2. Active underline style observe karo.",N/A,"My List link active style mein ho, baaki links normal hon.",,,Medium,,
+MF-ML-003,My List shows saved movie and series,Verify ke jo ids localStorage mein saved hain unke cards My List grid mein dikhte hain.,Pehlay Movies aur Series page se kam az kam 1 movie aur 1 series My List mein add ki hui ho.,"1. localStorage check karo ke ids present hon (e.g. extraction, money-heist).
+2. My List page open karo.
+3. myListGrid cards ke titles verify karo.","Example ids: ['extraction','money-heist']",My List grid mein Extraction aur Money Heist ke cards visible hone chahiye.,,,Critical,,
+MF-ML-004,My List persistence after refresh,Verify ke page refresh ke baad bhi My List items same rahte hain.,My List page open ho aur kuch items already visible hon.,"1. F5 press kar ke page refresh karo.
+2. Grid ka data dubara dekho.
+3. localStorage ko bhi cross-check karo.",N/A,"Refresh ke baad bhi same titles grid mein hone chahiye, list clear nahi honi chahiye.",,,Critical,,
+MF-ML-005,Remove from My List via Movies/Series,Verify ke agar Movies/Series page se item remove karein to My List se bhi remove ho jaye.,My List mein kam az kam 1 movie added ho.,"1. Movies page par jao.
+2. Us movie ka 'IN MY LIST ?' button click kar ke remove karo.
+3. Dobara My List page open karo.
+4. Grid check karo.",Example id: extraction,Removed item ka card My List grid se gayab hona chahiye.,,,Critical,,
+MF-ML-006,My List cross-tab update (storage event),Verify ke doosri tab se localStorage change hone par My List auto update hota hai.,Ek tab mein My List page open ho; doosri tab mein Movies/Series page.,"1. Tab B (Movies) mein koi movie My List mein add karo.
+2. Tab A (My List) mein wapas aa kar kuch second wait karo.
+3. Grid ko observe karo.",Add id: bird-box,storage event listener ki wajah se My List grid Tab A mein auto refresh ho kar nayi movie dikhani chahiye.,,,Medium,,
+MF-ML-007,My List captions text,Verify ke grid ke neeche dono informational paragraphs sahi show ho rahe hain.,My List page open ho.,"1. Grid area ke neeche scroll karo.
+2. Dono caption paragraphs ka text read karo.",N/A,"Pehla caption samjhaye ke Movies/Series se Add to My List kaise karna hai; doosra caption use cases (watchlist, movie night, etc.) explain kare, text center aligned ho.",,,Low,,
+MF-ML-008,My List grid with many items,Verify ke jab My List mein bohot saare items hon to layout theek rahe.,Movies/Series se 6–8 alag alag titles My List mein add kiye gaye hon.,"1. 6 se zyada movies/series Add to My List karo.
+2. My List page open karo.
+3. Grid scrolling aur wrapping behavior dekho.",Multiple ids in localStorage array.,"Grid responsive tariqe se wrap hona chahiye, koi overlap ya cut-off issue nahi hona chahiye.",,,Low,,
+MF-ML-009,Invalid localStorage JSON handling,Verify ke agar localStorage mein invalid JSON ho to app crash na kare.,Dev tools se localStorage value manually corrupt ki gayi ho.,"1. localStorage['movieflix_my_list_v1'] = 'abc' jaisi invalid string set karo.
+2. My List page reload karo.
+3. Console aur UI observe karo.",localStorage value: 'abc',"Try-catch ke through function empty list return kare, My List ya to empty state dikhaye lekin JS error nahi ana chahiye.",,,High,,
+MF-ML-010,Non-array JSON handling,Verify ke agar localStorage mein JSON object ho array ki jagah to bhi graceful handle ho.,Dev tools open hon.,"1. localStorage['movieflix_my_list_v1'] = '{""id"":""extraction""}' set karo.
+2. My List page reload karo.
+3. Grid observe karo.",localStorage value JSON object,"getMyList function non-array detect kar ke empty list return kare, grid me koi card na ho aur app crash na kare.",,,Medium,,
+MF-ML-011,My List extended persistence/UI test #11,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #11 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-012,My List extended persistence/UI test #12,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #12 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-013,My List extended persistence/UI test #13,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #13 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-014,My List extended persistence/UI test #14,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #14 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-015,My List extended persistence/UI test #15,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #15 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-016,My List extended persistence/UI test #16,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #16 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-017,My List extended persistence/UI test #17,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #17 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-018,My List extended persistence/UI test #18,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #18 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-019,My List extended persistence/UI test #19,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #19 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-020,My List extended persistence/UI test #20,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #20 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-021,My List extended persistence/UI test #21,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #21 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-022,My List extended persistence/UI test #22,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #22 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-023,My List extended persistence/UI test #23,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #23 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-024,My List extended persistence/UI test #24,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #24 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-025,My List extended persistence/UI test #25,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #25 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-026,My List extended persistence/UI test #26,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #26 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-027,My List extended persistence/UI test #27,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #27 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-028,My List extended persistence/UI test #28,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #28 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-029,My List extended persistence/UI test #29,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #29 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-030,My List extended persistence/UI test #30,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #30 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-031,My List extended persistence/UI test #31,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #31 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-032,My List extended persistence/UI test #32,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #32 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-033,My List extended persistence/UI test #33,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #33 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-034,My List extended persistence/UI test #34,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #34 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-035,My List extended persistence/UI test #35,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #35 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-036,My List extended persistence/UI test #36,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #36 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-037,My List extended persistence/UI test #37,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #37 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-038,My List extended persistence/UI test #38,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #38 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-039,My List extended persistence/UI test #39,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #39 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-040,My List extended persistence/UI test #40,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #40 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-041,My List extended persistence/UI test #41,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #41 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-042,My List extended persistence/UI test #42,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #42 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-043,My List extended persistence/UI test #43,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #43 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-044,My List extended persistence/UI test #44,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #44 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-045,My List extended persistence/UI test #45,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #45 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-046,My List extended persistence/UI test #46,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #46 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-047,My List extended persistence/UI test #47,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #47 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-048,My List extended persistence/UI test #48,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #48 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-049,My List extended persistence/UI test #49,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #49 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,
+MF-ML-050,My List extended persistence/UI test #50,"Verify additional scenarios for My List page jaise browser close-reopen, different browsers, mix of movies and series aur long-term storage.",Application host ho; tester ke paas multiple browsers / sessions hon.,"1. Alag alag movies/series My List mein add karo.
+2. Browser close / reopen, incognito ya dusre browser mein My List open karo scenario #50 ke hisaab se.
+3. Data consistency aur layout observe karo.",Combination of movie and series ids in localStorage.,"Jahan same browser storage use ho raha hai wahan list consistent rehni chahiye, layout har case mein stable rehna chahiye, koi duplication ya crash nahi honi chahiye.",,,Medium,,

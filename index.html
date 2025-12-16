@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieFlix – AI Movie Recommender</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-home">
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="logo">Movie<span>Flix</span></div>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="series.html">Series</a>
+        <a href="my-list.html">My List</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-pill"></p>
+        <h1>Find the perfect movie<br />for tonight.</h1>
+        <p class="hero-subtitle">
+          Search any title and let our smart engine suggest what you should watch next.
+        </p>
+
+        <form class="search-bar" id="homeSearchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search a movie... e.g., Extraction, Red Notice"
+            autocomplete="off"
+          />
+          <button type="submit">Search</button>
+          <button type="button" id="surpriseBtn">Surprise Me ✨</button>
+        </form>
+
+        <div class="hero-tags">
+          <span>Smart Picks</span>
+          <span>Trending Now</span>
+          <span>For You</span>
+        </div>
+
+        <div id="searchResultInfo" class="search-result-info"></div>
+      </div>
+
+      <div class="hero-gallery">
+        <div class="poster-grid">
+          <img src="a1.png" alt="Poster 1" />
+          <img src="a2.png" alt="Poster 2" />
+          <img src="a3.png" alt="Poster 3" />
+          <img src="a4.png" alt="Poster 4" />
+          <img src="a5.png" alt="Poster 5" />
+          <img src="a6.png" alt="Poster 6" />
+        </div>
+      </div>
+    </section>
+
+    <!-- AI FEATURES SECTION -->
+    <section class="section ai-section">
+      <h2>Smart AI Features</h2>
+      <p class="section-subtitle">
+        Not just a list – MovieFlix feels what you like and shapes your movie night.
+      </p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Personal Taste Radar</h3>
+          <p>
+            Mark a few favourites and our AI highlights similar titles with the same
+            mood, pace and energy.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>Mood-Based Picks</h3>
+          <p>
+            Choose moods like <strong>Chill</strong>, <strong>Full Action</strong> or
+            <strong>Feel Good</strong> and see instant suggestions.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>One-Click Movie Night</h3>
+          <p>
+            Use <em>Surprise Me</em> to instantly get a random, highly rated title if
+            you don't want to think too much.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECOMMENDED ROW -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Recommended For You</h2>
+        <p class="section-subtitle">Some hand-picked titles to get you started.</p>
+      </div>
+      <div id="recommendedRow" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <p>MovieFlix · Designed by <strong>Nabila Sundas</strong> · 2025</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
